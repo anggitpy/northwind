@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en" data-theme="corporate">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users · Northwind Admin</title>
+    <meta name="description" content="Manage users, roles and access in the Northwind admin panel template." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/main.css" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem("northwind-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute(
+            "data-theme",
+            stored || (prefersDark ? "corporate-dark" : "corporate"),
+          );
+        } catch {}
+      })();
+    </script>
+    <script type="module" src="/src/app.js"></script>
+  </head>
+
+  <body class="min-h-dvh bg-base-200">
+    <div class="drawer lg:drawer-open">
+      <input id="app-drawer" type="checkbox" class="drawer-toggle" />
+
+      <div class="drawer-content flex min-h-dvh flex-col">
+        <header class="sticky top-0 z-30 border-b border-base-300/80 bg-base-100/85 backdrop-blur-md">
+          <div class="flex h-16 items-center gap-2 px-4 md:px-6">
+            <label for="app-drawer" class="btn btn-ghost btn-sm btn-square lg:hidden" aria-label="Open navigation">
+              <i data-lucide="menu" class="size-5"></i>
+            </label>
+
+            <nav class="breadcrumbs hidden text-sm sm:block" aria-label="Breadcrumb">
+              <ul>
+                <li class="text-base-content/65">Management</li>
+                <li class="font-medium text-base-content">Users</li>
+              </ul>
+            </nav>
+
+            <div class="mx-auto hidden w-full max-w-sm px-3 md:block">
+              <label class="input input-sm flex h-9 items-center gap-2 border-base-300/80 bg-base-200/60">
+                <i data-lucide="search" class="size-4 text-base-content/65"></i>
+                <input data-search-input type="search" class="grow text-[13px]" placeholder="Search users, orders, reports…" />
+                <kbd class="kbd kbd-xs border-base-300 bg-base-100 text-[10px] text-base-content/65">Ctrl K</kbd>
+              </label>
+            </div>
+
+            <div class="ml-auto flex items-center gap-1 md:ml-0">
+              <button type="button" data-theme-toggle class="btn btn-ghost btn-sm btn-square" aria-label="Toggle dark mode">
+                <span data-theme-icon="sun"><i data-lucide="sun" class="size-[19px]"></i></span>
+                <span data-theme-icon="moon"><i data-lucide="moon" class="size-[19px]"></i></span>
+              </button>
+
+              <div class="dropdown dropdown-end">
+                <button tabindex="0" class="btn btn-ghost btn-sm btn-square" aria-label="Notifications">
+                  <span class="indicator">
+                    <i data-lucide="bell" class="size-[19px]"></i>
+                    <span class="badge badge-primary badge-xs indicator-item mt-1.5 mr-1 border-2 border-base-100"></span>
+                  </span>
+                </button>
+                <div tabindex="0" class="dropdown-content z-50 mt-2 w-80 rounded-box border border-base-300 bg-base-100 p-0 shadow-xl">
+                  <div class="flex items-center justify-between border-b border-base-300/80 px-4 py-3">
+                    <p class="text-sm font-semibold">Notifications</p>
+                    <span class="badge badge-soft badge-primary badge-sm">3 new</span>
+                  </div>
+                  <ul class="divide-y divide-base-300/60">
+                    <li>
+                      <a href="#" class="flex gap-3 px-4 py-3 transition-colors hover:bg-base-200/60">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-accent/10 text-[11px] font-semibold text-accent">SC</span>
+                        <span class="min-w-0">
+                          <span class="block text-[13px] font-medium leading-snug">Sarah Chen mentioned you in Q4 planning</span>
+                          <span class="mt-0.5 block text-[11px] text-base-content/65">12 minutes ago</span>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#" class="flex gap-3 px-4 py-3 transition-colors hover:bg-base-200/60">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+                          <i data-lucide="credit-card" class="size-4"></i>
+                        </span>
+                        <span class="min-w-0">
+                          <span class="block text-[13px] font-medium leading-snug">Your December invoice is ready</span>
+                          <span class="mt-0.5 block text-[11px] text-base-content/65">1 hour ago</span>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#" class="flex gap-3 px-4 py-3 transition-colors hover:bg-base-200/60">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-secondary/10 text-secondary">
+                          <i data-lucide="user-plus" class="size-4"></i>
+                        </span>
+                        <span class="min-w-0">
+                          <span class="block text-[13px] font-medium leading-snug">Two teammates accepted your invite</span>
+                          <span class="mt-0.5 block text-[11px] text-base-content/65">3 hours ago</span>
+                        </span>
+                      </a>
+                    </li>
+                  </ul>
+                  <div class="border-t border-base-300/80 p-2">
+                    <a href="#" class="btn btn-ghost btn-sm w-full text-[13px]">View all notifications</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mx-1 hidden h-6 w-px bg-base-300 sm:block"></div>
+
+              <div class="dropdown dropdown-end">
+                <button tabindex="0" class="btn btn-ghost h-10 gap-2 px-1.5 sm:px-2">
+                  <span class="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-content">AK</span>
+                  <span class="hidden text-left leading-tight sm:block">
+                    <span class="block text-[13px] font-semibold">Alex Kim</span>
+                    <span class="block text-[11px] text-base-content/65">Administrator</span>
+                  </span>
+                  <i data-lucide="chevron-down" class="hidden size-4 text-base-content/65 sm:block"></i>
+                </button>
+                <ul tabindex="0" class="dropdown-content menu z-50 mt-2 w-60 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-xl">
+                  <li class="px-3 py-2">
+                    <span class="block truncate text-[13px] font-semibold">Alex Kim</span>
+                    <span class="block truncate text-[11px] font-normal text-base-content/65">alex.kim@northwind.io</span>
+                  </li>
+                  <li><a href="/profile.html" class="text-[13px]"><i data-lucide="user-round" class="size-4"></i>My profile</a></li>
+                  <li><a href="/settings.html" class="text-[13px]"><i data-lucide="settings" class="size-4"></i>Workspace settings</a></li>
+                  <li><a href="#" class="text-[13px]"><i data-lucide="credit-card" class="size-4"></i>Billing</a></li>
+                  <li class="mt-1 border-t border-base-300 pt-1">
+                    <a href="#" class="text-[13px] text-error hover:bg-error/10"><i data-lucide="log-out" class="size-4"></i>Sign out</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="mx-auto w-full max-w-[1500px] flex-1 px-4 py-6 md:px-8 md:py-8">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 class="text-2xl font-semibold tracking-tight">Users</h1>
+              <p class="mt-1 text-sm text-base-content/65">Manage team members, roles and access across your workspace.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-demo-action="User list exported as CSV." class="btn btn-sm btn-outline border-base-300 bg-base-100 text-[13px] font-medium">
+                <i data-lucide="download" class="size-4"></i>
+                Export
+              </button>
+              <button type="button" data-demo-action="Invite dialog would open here." class="btn btn-primary btn-sm text-[13px]">
+                <i data-lucide="user-plus" class="size-4"></i>
+                Invite user
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary strip -->
+          <section class="surface mt-6 grid grid-cols-2 divide-base-300/70 md:grid-cols-4 md:divide-x">
+            <div class="border-b border-base-300/70 p-5 md:border-b-0">
+              <div class="flex items-center gap-2 text-[12px] font-medium text-base-content/65">
+                <i data-lucide="users-round" class="size-4"></i>Total users
+              </div>
+              <p class="mt-2 text-xl font-semibold tracking-tight">2,847</p>
+              <p class="mt-1 text-[11px] text-success">+8.2% this month</p>
+            </div>
+            <div class="border-b border-base-300/70 p-5 md:border-b-0">
+              <div class="flex items-center gap-2 text-[12px] font-medium text-base-content/65">
+                <span class="size-2 rounded-full bg-success"></span>Active now
+              </div>
+              <p class="mt-2 text-xl font-semibold tracking-tight">1,204</p>
+              <p class="mt-1 text-[11px] text-base-content/65">42% of all users</p>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-2 text-[12px] font-medium text-base-content/65">
+                <i data-lucide="mail" class="size-4"></i>Pending invites
+              </div>
+              <p class="mt-2 text-xl font-semibold tracking-tight">36</p>
+              <p class="mt-1 text-[11px] text-base-content/65">12 expire this week</p>
+            </div>
+            <div class="border-l border-base-300/70 p-5 md:border-l-0">
+              <div class="flex items-center gap-2 text-[12px] font-medium text-base-content/65">
+                <i data-lucide="ban" class="size-4"></i>Suspended
+              </div>
+              <p class="mt-2 text-xl font-semibold tracking-tight">8</p>
+              <p class="mt-1 text-[11px] text-base-content/65">0.3% of all users</p>
+            </div>
+          </section>
+
+          <!-- Users table -->
+          <section class="surface mt-4 overflow-hidden">
+            <div class="flex flex-col gap-3 border-b border-base-300/70 p-4 md:flex-row md:items-center md:justify-between md:px-5">
+              <div>
+                <h2 class="text-[15px] font-semibold">All users</h2>
+                <p class="mt-0.5 text-[12px] text-base-content/65">128 members across 4 roles</p>
+              </div>
+              <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+                <label class="input input-sm flex w-full items-center gap-2 border-base-300 bg-base-100 sm:w-56">
+                  <i data-lucide="search" class="size-4 text-base-content/65"></i>
+                  <input data-table-search type="search" class="grow text-[13px]" placeholder="Search by name or email…" />
+                </label>
+                <select data-filter-role class="select select-sm w-full border-base-300 bg-base-100 text-[13px] sm:w-32" aria-label="Filter by role">
+                  <option value="all">All roles</option>
+                  <option value="admin">Admin</option>
+                  <option value="editor">Editor</option>
+                  <option value="analyst">Analyst</option>
+                  <option value="viewer">Viewer</option>
+                </select>
+                <select data-filter-status class="select select-sm w-full border-base-300 bg-base-100 text-[13px] sm:w-36" aria-label="Filter by status">
+                  <option value="all">All statuses</option>
+                  <option value="active">Active</option>
+                  <option value="invited">Invited</option>
+                  <option value="suspended">Suspended</option>
+                </select>
+                <button type="button" data-demo-action="Advanced filters would open here." class="btn btn-sm btn-outline border-base-300 bg-base-100 text-[13px]">
+                  <i data-lucide="filter" class="size-4"></i>
+                  Filters
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="table" data-user-table>
+                <thead>
+                  <tr class="border-base-300/70">
+                    <th class="table-th w-10 pr-0">
+                      <input type="checkbox" class="checkbox checkbox-sm" data-select-all aria-label="Select all users" />
+                    </th>
+                    <th class="table-th">User</th>
+                    <th class="table-th">Role</th>
+                    <th class="table-th">Status</th>
+                    <th class="table-th">Last active</th>
+                    <th class="table-th">Joined</th>
+                    <th class="table-th w-12 text-right"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="text-[13px]">
+                  <tr class="border-base-300/60 hover:bg-base-200/40" data-user-row data-name="sarah chen sarah.chen@acme.com" data-role="admin" data-status="active">
+                    <td class="table-td pr-0">
+                      <input type="checkbox" class="checkbox checkbox-sm" data-row-checkbox aria-label="Select Sarah Chen" />
+                    </td>
+                    <td class="table-td">
+                      <div class="flex items-center gap-3">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary">SC</span>
+                        <div class="leading-tight">
+                          <p class="font-medium">Sarah Chen</p>
+                          <p class="mt-0.5 text-[11.5px] text-base-content/65">sarah.chen@acme.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="table-td"><span class="badge badge-soft badge-primary badge-sm font-medium">Admin</span></td>
+                    <td class="table-td">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-medium text-success">
+                        <span class="size-1.5 rounded-full bg-success"></span>Active
+                      </span>
+                    </td>
+                    <td class="table-td text-base-content/65">2 minutes ago</td>
+                    <td class="table-td text-base-content/65">Mar 12, 2022</td>
+                    <td class="table-td text-right">
+                      <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-xs btn-square" aria-label="Actions for Sarah Chen">
+                          <i data-lucide="ellipsis" class="size-4"></i>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu z-20 mt-1 w-44 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-xl">
+                          <li><a class="text-[13px]"><i data-lucide="pencil" class="size-4"></i>Edit user</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="mail" class="size-4"></i>Send email</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="key-round" class="size-4"></i>Reset password</a></li>
+                          <li class="mt-1 border-t border-base-300 pt-1"><a class="text-[13px] text-error hover:bg-error/10"><i data-lucide="ban" class="size-4"></i>Suspend user</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="border-base-300/60 hover:bg-base-200/40" data-user-row data-name="marcus johnson marcus.j@acme.com" data-role="editor" data-status="active">
+                    <td class="table-td pr-0">
+                      <input type="checkbox" class="checkbox checkbox-sm" data-row-checkbox aria-label="Select Marcus Johnson" />
+                    </td>
+                    <td class="table-td">
+                      <div class="flex items-center gap-3">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-secondary/10 text-[11px] font-semibold text-secondary">MJ</span>
+                        <div class="leading-tight">
+                          <p class="font-medium">Marcus Johnson</p>
+                          <p class="mt-0.5 text-[11.5px] text-base-content/65">marcus.j@acme.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="table-td"><span class="badge badge-soft badge-secondary badge-sm font-medium">Editor</span></td>
+                    <td class="table-td">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-medium text-success">
+                        <span class="size-1.5 rounded-full bg-success"></span>Active
+                      </span>
+                    </td>
+                    <td class="table-td text-base-content/65">1 hour ago</td>
+                    <td class="table-td text-base-content/65">Jul 08, 2023</td>
+                    <td class="table-td text-right">
+                      <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-xs btn-square" aria-label="Actions for Marcus Johnson">
+                          <i data-lucide="ellipsis" class="size-4"></i>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu z-20 mt-1 w-44 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-xl">
+                          <li><a class="text-[13px]"><i data-lucide="pencil" class="size-4"></i>Edit user</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="mail" class="size-4"></i>Send email</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="key-round" class="size-4"></i>Reset password</a></li>
+                          <li class="mt-1 border-t border-base-300 pt-1"><a class="text-[13px] text-error hover:bg-error/10"><i data-lucide="ban" class="size-4"></i>Suspend user</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="border-base-300/60 hover:bg-base-200/40" data-user-row data-name="priya patel priya.patel@acme.com" data-role="analyst" data-status="active">
+                    <td class="table-td pr-0">
+                      <input type="checkbox" class="checkbox checkbox-sm" data-row-checkbox aria-label="Select Priya Patel" />
+                    </td>
+                    <td class="table-td">
+                      <div class="flex items-center gap-3">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-accent/10 text-[11px] font-semibold text-accent">PP</span>
+                        <div class="leading-tight">
+                          <p class="font-medium">Priya Patel</p>
+                          <p class="mt-0.5 text-[11.5px] text-base-content/65">priya.patel@acme.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="table-td"><span class="badge badge-soft badge-accent badge-sm font-medium">Analyst</span></td>
+                    <td class="table-td">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-medium text-success">
+                        <span class="size-1.5 rounded-full bg-success"></span>Active
+                      </span>
+                    </td>
+                    <td class="table-td text-base-content/65">3 hours ago</td>
+                    <td class="table-td text-base-content/65">Jan 21, 2024</td>
+                    <td class="table-td text-right">
+                      <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-xs btn-square" aria-label="Actions for Priya Patel">
+                          <i data-lucide="ellipsis" class="size-4"></i>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu z-20 mt-1 w-44 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-xl">
+                          <li><a class="text-[13px]"><i data-lucide="pencil" class="size-4"></i>Edit user</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="mail" class="size-4"></i>Send email</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="key-round" class="size-4"></i>Reset password</a></li>
+                          <li class="mt-1 border-t border-base-300 pt-1"><a class="text-[13px] text-error hover:bg-error/10"><i data-lucide="ban" class="size-4"></i>Suspend user</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="border-base-300/60 hover:bg-base-200/40" data-user-row data-name="daniel kim daniel.kim@acme.com" data-role="viewer" data-status="invited">
+                    <td class="table-td pr-0">
+                      <input type="checkbox" class="checkbox checkbox-sm" data-row-checkbox aria-label="Select Daniel Kim" />
+                    </td>
+                    <td class="table-td">
+                      <div class="flex items-center gap-3">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-info/10 text-[11px] font-semibold text-info">DK</span>
+                        <div class="leading-tight">
+                          <p class="font-medium">Daniel Kim</p>
+                          <p class="mt-0.5 text-[11.5px] text-base-content/65">daniel.kim@acme.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="table-td"><span class="badge badge-ghost badge-sm font-medium">Viewer</span></td>
+                    <td class="table-td">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-info/10 px-2.5 py-1 text-[11px] font-medium text-info">
+                        <span class="size-1.5 rounded-full bg-info"></span>Invited
+                      </span>
+                    </td>
+                    <td class="table-td text-base-content/65">—</td>
+                    <td class="table-td text-base-content/65">Sep 30, 2025</td>
+                    <td class="table-td text-right">
+                      <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-xs btn-square" aria-label="Actions for Daniel Kim">
+                          <i data-lucide="ellipsis" class="size-4"></i>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu z-20 mt-1 w-44 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-xl">
+                          <li><a class="text-[13px]"><i data-lucide="pencil" class="size-4"></i>Edit user</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="mail" class="size-4"></i>Resend invite</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="key-round" class="size-4"></i>Reset password</a></li>
+                          <li class="mt-1 border-t border-base-300 pt-1"><a class="text-[13px] text-error hover:bg-error/10"><i data-lucide="ban" class="size-4"></i>Revoke access</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="border-base-300/60 hover:bg-base-200/40" data-user-row data-name="elena rodriguez elena.r@acme.com" data-role="editor" data-status="active">
+                    <td class="table-td pr-0">
+                      <input type="checkbox" class="checkbox checkbox-sm" data-row-checkbox aria-label="Select Elena Rodriguez" />
+                    </td>
+                    <td class="table-td">
+                      <div class="flex items-center gap-3">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-warning/10 text-[11px] font-semibold text-warning">ER</span>
+                        <div class="leading-tight">
+                          <p class="font-medium">Elena Rodriguez</p>
+                          <p class="mt-0.5 text-[11.5px] text-base-content/65">elena.r@acme.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="table-td"><span class="badge badge-soft badge-secondary badge-sm font-medium">Editor</span></td>
+                    <td class="table-td">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-medium text-success">
+                        <span class="size-1.5 rounded-full bg-success"></span>Active
+                      </span>
+                    </td>
+                    <td class="table-td text-base-content/65">Yesterday</td>
+                    <td class="table-td text-base-content/65">Nov 02, 2023</td>
+                    <td class="table-td text-right">
+                      <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-xs btn-square" aria-label="Actions for Elena Rodriguez">
+                          <i data-lucide="ellipsis" class="size-4"></i>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu z-20 mt-1 w-44 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-xl">
+                          <li><a class="text-[13px]"><i data-lucide="pencil" class="size-4"></i>Edit user</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="mail" class="size-4"></i>Send email</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="key-round" class="size-4"></i>Reset password</a></li>
+                          <li class="mt-1 border-t border-base-300 pt-1"><a class="text-[13px] text-error hover:bg-error/10"><i data-lucide="ban" class="size-4"></i>Suspend user</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="border-base-300/60 hover:bg-base-200/40" data-user-row data-name="james okafor james.okafor@acme.com" data-role="admin" data-status="active">
+                    <td class="table-td pr-0">
+                      <input type="checkbox" class="checkbox checkbox-sm" data-row-checkbox aria-label="Select James Okafor" />
+                    </td>
+                    <td class="table-td">
+                      <div class="flex items-center gap-3">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary">JO</span>
+                        <div class="leading-tight">
+                          <p class="font-medium">James Okafor</p>
+                          <p class="mt-0.5 text-[11.5px] text-base-content/65">james.okafor@acme.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="table-td"><span class="badge badge-soft badge-primary badge-sm font-medium">Admin</span></td>
+                    <td class="table-td">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-medium text-success">
+                        <span class="size-1.5 rounded-full bg-success"></span>Active
+                      </span>
+                    </td>
+                    <td class="table-td text-base-content/65">Yesterday</td>
+                    <td class="table-td text-base-content/65">Feb 14, 2022</td>
+                    <td class="table-td text-right">
+                      <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-xs btn-square" aria-label="Actions for James Okafor">
+                          <i data-lucide="ellipsis" class="size-4"></i>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu z-20 mt-1 w-44 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-xl">
+                          <li><a class="text-[13px]"><i data-lucide="pencil" class="size-4"></i>Edit user</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="mail" class="size-4"></i>Send email</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="key-round" class="size-4"></i>Reset password</a></li>
+                          <li class="mt-1 border-t border-base-300 pt-1"><a class="text-[13px] text-error hover:bg-error/10"><i data-lucide="ban" class="size-4"></i>Suspend user</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="border-base-300/60 hover:bg-base-200/40" data-user-row data-name="hannah schmidt hannah.s@acme.com" data-role="analyst" data-status="suspended">
+                    <td class="table-td pr-0">
+                      <input type="checkbox" class="checkbox checkbox-sm" data-row-checkbox aria-label="Select Hannah Schmidt" />
+                    </td>
+                    <td class="table-td">
+                      <div class="flex items-center gap-3">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-base-200 text-[11px] font-semibold text-base-content/65">HS</span>
+                        <div class="leading-tight">
+                          <p class="font-medium">Hannah Schmidt</p>
+                          <p class="mt-0.5 text-[11.5px] text-base-content/65">hannah.s@acme.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="table-td"><span class="badge badge-soft badge-accent badge-sm font-medium">Analyst</span></td>
+                    <td class="table-td">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-error/10 px-2.5 py-1 text-[11px] font-medium text-error">
+                        <span class="size-1.5 rounded-full bg-error"></span>Suspended
+                      </span>
+                    </td>
+                    <td class="table-td text-base-content/65">3 days ago</td>
+                    <td class="table-td text-base-content/65">Apr 19, 2024</td>
+                    <td class="table-td text-right">
+                      <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-xs btn-square" aria-label="Actions for Hannah Schmidt">
+                          <i data-lucide="ellipsis" class="size-4"></i>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu z-20 mt-1 w-44 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-xl">
+                          <li><a class="text-[13px]"><i data-lucide="pencil" class="size-4"></i>Edit user</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="shield-check" class="size-4"></i>Reactivate</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="key-round" class="size-4"></i>Reset password</a></li>
+                          <li class="mt-1 border-t border-base-300 pt-1"><a class="text-[13px] text-error hover:bg-error/10"><i data-lucide="trash-2" class="size-4"></i>Delete user</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="border-base-300/60 hover:bg-base-200/40" data-user-row data-name="liam o'connor liam.oconnor@acme.com" data-role="viewer" data-status="active">
+                    <td class="table-td pr-0">
+                      <input type="checkbox" class="checkbox checkbox-sm" data-row-checkbox aria-label="Select Liam O'Connor" />
+                    </td>
+                    <td class="table-td">
+                      <div class="flex items-center gap-3">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-info/10 text-[11px] font-semibold text-info">LO</span>
+                        <div class="leading-tight">
+                          <p class="font-medium">Liam O'Connor</p>
+                          <p class="mt-0.5 text-[11.5px] text-base-content/65">liam.oconnor@acme.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="table-td"><span class="badge badge-ghost badge-sm font-medium">Viewer</span></td>
+                    <td class="table-td">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-medium text-success">
+                        <span class="size-1.5 rounded-full bg-success"></span>Active
+                      </span>
+                    </td>
+                    <td class="table-td text-base-content/65">4 days ago</td>
+                    <td class="table-td text-base-content/65">Aug 05, 2025</td>
+                    <td class="table-td text-right">
+                      <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-xs btn-square" aria-label="Actions for Liam O'Connor">
+                          <i data-lucide="ellipsis" class="size-4"></i>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu z-20 mt-1 w-44 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-xl">
+                          <li><a class="text-[13px]"><i data-lucide="pencil" class="size-4"></i>Edit user</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="mail" class="size-4"></i>Send email</a></li>
+                          <li><a class="text-[13px]"><i data-lucide="key-round" class="size-4"></i>Reset password</a></li>
+                          <li class="mt-1 border-t border-base-300 pt-1"><a class="text-[13px] text-error hover:bg-error/10"><i data-lucide="ban" class="size-4"></i>Suspend user</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="hidden" data-empty-row>
+                    <td colspan="7" class="px-4 py-14 text-center">
+                      <span class="mx-auto grid size-11 place-items-center rounded-full bg-base-200 text-base-content/65">
+                        <i data-lucide="search" class="size-5"></i>
+                      </span>
+                      <p class="mt-3 text-sm font-medium">No users found</p>
+                      <p class="mt-1 text-[12px] text-base-content/65">Try adjusting your search or filters.</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-col gap-3 border-t border-base-300/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <p class="text-[12px] text-base-content/65">Showing <span data-visible-count>8</span> of 128 users</p>
+              <div class="join">
+                <button class="btn btn-sm join-item border-base-300 bg-base-100" aria-label="Previous page" disabled>
+                  <i data-lucide="chevron-left" class="size-4"></i>
+                </button>
+                <button class="btn btn-sm join-item border-base-300 btn-active">1</button>
+                <button class="btn btn-sm join-item border-base-300 bg-base-100">2</button>
+                <button class="btn btn-sm join-item border-base-300 bg-base-100">3</button>
+                <button class="btn btn-sm join-item border-base-300 bg-base-100 pointer-events-none">…</button>
+                <button class="btn btn-sm join-item border-base-300 bg-base-100">12</button>
+                <button class="btn btn-sm join-item border-base-300 bg-base-100" aria-label="Next page">
+                  <i data-lucide="chevron-right" class="size-4"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="mt-auto flex flex-col gap-2 border-t border-base-300/70 px-4 py-5 text-[11px] text-base-content/65 sm:flex-row sm:items-center sm:justify-between md:px-8">
+          <p>© 2026 Northwind Labs, Inc. All rights reserved.</p>
+          <div class="flex items-center gap-5">
+            <a href="#" class="transition-colors hover:text-base-content">Privacy</a>
+            <a href="#" class="transition-colors hover:text-base-content">Terms</a>
+            <a href="#" class="transition-colors hover:text-base-content">Status</a>
+            <span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-success"></span>All systems normal</span>
+          </div>
+        </footer>
+      </div>
+
+      <div class="drawer-side z-40">
+        <label for="app-drawer" class="drawer-overlay"></label>
+        <aside class="flex min-h-dvh w-[17rem] flex-col border-r border-base-300/80 bg-base-100">
+          <div class="flex h-16 shrink-0 items-center justify-between border-b border-base-300/60 px-4">
+            <a href="/index.html" class="flex items-center gap-2.5">
+              <span class="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-sm">
+                <i data-lucide="boxes" class="size-5"></i>
+              </span>
+              <span class="leading-tight">
+                <span class="block text-[15px] font-semibold tracking-tight">Northwind</span>
+                <span class="block text-[9.5px] font-semibold uppercase tracking-[0.2em] text-base-content/65">Admin console</span>
+              </span>
+            </a>
+            <label for="app-drawer" class="btn btn-ghost btn-sm btn-square lg:hidden">
+              <i data-lucide="x" class="size-4"></i>
+            </label>
+          </div>
+
+          <div class="px-3 pt-4">
+            <button class="flex w-full items-center gap-2.5 rounded-field border border-base-300 bg-base-100 px-2.5 py-2 text-left transition-colors hover:bg-base-200">
+              <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-neutral text-[11px] font-semibold text-neutral-content">AC</span>
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-[13px] font-semibold">Acme Corporation</span>
+                <span class="block text-[10.5px] text-base-content/65">Enterprise plan</span>
+              </span>
+              <i data-lucide="chevrons-up-down" class="size-4 shrink-0 text-base-content/65"></i>
+            </button>
+          </div>
+
+          <nav class="flex-1 overflow-y-auto px-3 pb-4">
+            <p class="sidebar-label">Overview</p>
+            <ul class="space-y-0.5">
+              <li>
+                <a href="/index.html" class="sidebar-link">
+                  <i data-lucide="layout-dashboard" class="size-[18px]"></i>Dashboard
+                </a>
+              </li>
+              <li>
+                <a href="#" class="sidebar-link">
+                  <i data-lucide="chart-column" class="size-[18px]"></i>Analytics
+                </a>
+              </li>
+              <li>
+                <a href="#" class="sidebar-link">
+                  <i data-lucide="file-text" class="size-[18px]"></i>Reports
+                </a>
+              </li>
+            </ul>
+
+            <p class="sidebar-label">Management</p>
+            <ul class="space-y-0.5">
+              <li>
+                <a href="/users.html" class="sidebar-link is-active" aria-current="page">
+                  <i data-lucide="users" class="size-[18px]"></i>Users
+                </a>
+              </li>
+              <li>
+                <a href="#" class="sidebar-link">
+                  <i data-lucide="shopping-bag" class="size-[18px]"></i>Orders
+                </a>
+              </li>
+              <li>
+                <a href="#" class="sidebar-link">
+                  <i data-lucide="package" class="size-[18px]"></i>Products
+                </a>
+              </li>
+              <li>
+                <a href="#" class="sidebar-link">
+                  <i data-lucide="credit-card" class="size-[18px]"></i>Billing
+                </a>
+              </li>
+            </ul>
+
+            <p class="sidebar-label">Account</p>
+            <ul class="space-y-0.5">
+              <li>
+                <a href="/profile.html" class="sidebar-link">
+                  <i data-lucide="user-round" class="size-[18px]"></i>Profile
+                </a>
+              </li>
+              <li>
+                <a href="/settings.html" class="sidebar-link">
+                  <i data-lucide="settings" class="size-[18px]"></i>Settings
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="mt-auto border-t border-base-300/70 p-3">
+            <div class="rounded-box bg-base-200/70 p-3">
+              <div class="flex items-center gap-2 text-[11px] font-semibold text-base-content/70">
+                <i data-lucide="sparkles" class="size-3.5 text-primary"></i>Storage
+              </div>
+              <div class="mt-2 flex items-baseline justify-between text-[10.5px] text-base-content/65">
+                <span>6.8 GB of 10 GB</span>
+                <span class="font-medium tabular-nums">68%</span>
+              </div>
+              <progress class="progress progress-primary mt-1.5 h-1.5" value="68" max="100"></progress>
+            </div>
+            <a href="#" class="sidebar-link mt-1 py-1.5 text-[12.5px]">
+              <i data-lucide="life-buoy" class="size-4"></i>Help &amp; support
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>

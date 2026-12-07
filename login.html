@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="corporate">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in · Northwind Admin</title>
+    <meta name="description" content="Sign in to the Northwind admin panel template." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/main.css" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem("northwind-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute(
+            "data-theme",
+            stored || (prefersDark ? "corporate-dark" : "corporate"),
+          );
+        } catch {}
+      })();
+    </script>
+    <script type="module" src="/src/app.js"></script>
+  </head>
+
+  <body class="min-h-dvh bg-base-200">
+    <div class="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
+      <!-- Brand panel -->
+      <aside class="relative hidden overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 p-10 text-white lg:flex lg:flex-col xl:p-14">
+        <div class="cover-pattern absolute inset-0 opacity-[0.35]"></div>
+        <div class="absolute -right-24 -top-24 size-96 rounded-full bg-blue-500/20 blur-3xl"></div>
+        <div class="absolute -bottom-32 -left-16 size-96 rounded-full bg-indigo-500/20 blur-3xl"></div>
+
+        <a href="/index.html" class="relative z-10 flex items-center gap-2.5 self-start">
+          <span class="grid size-9 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15 backdrop-blur">
+            <i data-lucide="boxes" class="size-5"></i>
+          </span>
+          <span class="leading-tight">
+            <span class="block text-[15px] font-semibold tracking-tight">Northwind</span>
+            <span class="block text-[9.5px] font-semibold uppercase tracking-[0.2em] text-white/55">Admin console</span>
+          </span>
+        </a>
+
+        <div class="relative z-10 my-auto max-w-md py-12">
+          <span class="badge badge-sm border-white/15 bg-white/10 text-[10.5px] text-white/80">
+            <i data-lucide="sparkles" class="size-3"></i>
+            Version 5.0 — now with live analytics
+          </span>
+          <h1 class="mt-5 text-[2.35rem] font-semibold leading-[1.12] tracking-tight xl:text-[2.6rem]">
+            The command center for your entire operation.
+          </h1>
+          <p class="mt-4 max-w-sm text-[13.5px] leading-relaxed text-white/60">
+            Bring your team, revenue and reporting together in one calm, focused workspace built for scale.
+          </p>
+
+          <ul class="mt-8 space-y-3.5 text-[13px] text-white/75">
+            <li class="flex items-center gap-3">
+              <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-white/10 ring-1 ring-white/10"><i data-lucide="shield-check" class="size-3.5"></i></span>
+              Enterprise-grade security and audit trails
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-white/10 ring-1 ring-white/10"><i data-lucide="chart-column" class="size-3.5"></i></span>
+              Live operational metrics and custom reports
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-white/10 ring-1 ring-white/10"><i data-lucide="users" class="size-3.5"></i></span>
+              Roles and permissions built for large teams
+            </li>
+          </ul>
+
+          <figure class="mt-9 rounded-box border border-white/10 bg-white/[0.06] p-5 backdrop-blur">
+            <blockquote class="text-[13px] leading-relaxed text-white/80">
+              “We consolidated four tools into Northwind. Our weekly reporting went from a full day to about twenty minutes.”
+            </blockquote>
+            <figcaption class="mt-4 flex items-center gap-3">
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 text-[10px] font-semibold">SC</span>
+              <span class="leading-tight">
+                <span class="block text-[12px] font-medium">Sarah Chen</span>
+                <span class="block text-[10.5px] text-white/55">VP Operations, Acme Corporation</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between border-t border-white/10 pt-5 text-[10.5px] text-white/55">
+          <span class="flex items-center gap-2">
+            <span class="flex -space-x-1.5">
+              <span class="grid size-6 place-items-center rounded-full border border-blue-950 bg-blue-500/70 text-[8px] font-semibold text-white">SC</span>
+              <span class="grid size-6 place-items-center rounded-full border border-blue-950 bg-teal-500/70 text-[8px] font-semibold text-white">JO</span>
+              <span class="grid size-6 place-items-center rounded-full border border-blue-950 bg-violet-500/70 text-[8px] font-semibold text-white">PP</span>
+            </span>
+            Trusted by 12,000+ teams worldwide
+          </span>
+          <span>© 2026 Northwind</span>
+        </div>
+      </aside>
+
+      <!-- Form panel -->
+      <main class="relative flex min-h-dvh flex-col">
+        <div class="absolute right-4 top-4 z-10 md:right-6 md:top-6">
+          <button type="button" data-theme-toggle class="btn btn-ghost btn-sm btn-square" aria-label="Toggle dark mode">
+            <span data-theme-icon="sun"><i data-lucide="sun" class="size-[19px]"></i></span>
+            <span data-theme-icon="moon"><i data-lucide="moon" class="size-[19px]"></i></span>
+          </button>
+        </div>
+
+        <div class="flex flex-1 items-center justify-center px-5 py-12 sm:px-8">
+          <div class="w-full max-w-sm">
+            <a href="/index.html" class="flex items-center gap-2.5 lg:hidden">
+              <span class="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-sm">
+                <i data-lucide="boxes" class="size-5"></i>
+              </span>
+              <span class="leading-tight">
+                <span class="block text-[15px] font-semibold tracking-tight">Northwind</span>
+                <span class="block text-[9.5px] font-semibold uppercase tracking-[0.2em] text-base-content/65">Admin console</span>
+              </span>
+            </a>
+
+            <div class="mt-8 lg:mt-0">
+              <h2 class="text-2xl font-semibold tracking-tight">Welcome back</h2>
+              <p class="mt-1.5 text-[13.5px] text-base-content/65">Sign in to your workspace to continue.</p>
+            </div>
+
+            <button type="button" data-demo-action="SSO login would open here." class="btn btn-outline mt-7 w-full border-base-300 bg-base-100 text-[13px] font-medium">
+              <i data-lucide="building2" class="size-4"></i>
+              Continue with SSO
+            </button>
+
+            <div class="my-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-base-content/65">
+              <span class="h-px flex-1 bg-base-300"></span>
+              or continue with email
+              <span class="h-px flex-1 bg-base-300"></span>
+            </div>
+
+            <form data-demo-form data-success-message="Signed in successfully — demo only." class="space-y-4">
+              <fieldset class="fieldset">
+                <legend class="fieldset-legend">Email address</legend>
+                <label class="input flex w-full items-center gap-2">
+                  <i data-lucide="mail" class="size-4 text-base-content/65"></i>
+                  <input type="email" class="grow" value="alex.kim@northwind.io" autocomplete="email" placeholder="you@company.com" required />
+                </label>
+              </fieldset>
+
+              <fieldset class="fieldset" data-password-field>
+                <legend class="fieldset-legend">Password</legend>
+                <label class="input flex w-full items-center gap-2">
+                  <i data-lucide="key-round" class="size-4 text-base-content/65"></i>
+                  <input type="password" class="grow" value="northwind-demo" autocomplete="current-password" placeholder="Enter your password" required />
+                  <button type="button" data-password-toggle class="btn btn-ghost btn-xs btn-square text-base-content/65" aria-label="Show password" aria-pressed="false">
+                    <i data-lucide="eye" data-icon="show" class="size-4"></i>
+                    <i data-lucide="eye-off" data-icon="hide" class="size-4" hidden></i>
+                  </button>
+                </label>
+              </fieldset>
+
+              <div class="flex items-center justify-between gap-3">
+                <label class="flex cursor-pointer items-center gap-2 text-[12.5px] text-base-content/65">
+                  <input type="checkbox" class="checkbox checkbox-sm checkbox-primary" checked />
+                  Remember me
+                </label>
+                <a href="#" class="text-[12.5px] font-medium text-primary hover:underline">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-full text-[13.5px]">
+                Sign in
+                <i data-lucide="arrow-right" class="size-4"></i>
+              </button>
+            </form>
+
+            <div class="alert alert-soft alert-info mt-4 py-2.5 text-[11.5px]">
+              <i data-lucide="shield-check" class="size-4"></i>
+              Demo template — any email and password will work.
+            </div>
+
+            <p class="mt-7 text-center text-[12.5px] text-base-content/65">
+              New to Northwind?
+              <a href="#" class="font-medium text-primary hover:underline">Create an account</a>
+            </p>
+          </div>
+        </div>
+
+        <footer class="flex flex-col items-center justify-between gap-2 px-6 py-5 text-[10.5px] text-base-content/65 sm:flex-row">
+          <span>© 2026 Northwind Labs, Inc.</span>
+          <div class="flex items-center gap-4">
+            <a href="#" class="hover:text-base-content">Privacy</a>
+            <a href="#" class="hover:text-base-content">Terms</a>
+            <a href="/index.html" class="hover:text-base-content">Back to dashboard</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

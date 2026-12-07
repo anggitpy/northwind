@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+/* ---------------------------------------------------------------
+   Brand themes — light & dark, tuned for a corporate console
+   --------------------------------------------------------------- */
+@plugin "daisyui/theme" {
+  name: "corporate";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f5f7fb;
+  --color-base-300: #e3e8f0;
+  --color-base-content: #172033;
+
+  --color-primary: #1d4ed8;
+  --color-primary-content: #ffffff;
+  --color-secondary: #0f766e;
+  --color-secondary-content: #ffffff;
+  --color-accent: #6d28d9;
+  --color-accent-content: #ffffff;
+  --color-neutral: #1e293b;
+  --color-neutral-content: #f8fafc;
+
+  --color-info: #0369a1;
+  --color-info-content: #ffffff;
+  --color-success: #14713a;
+  --color-success-content: #ffffff;
+  --color-warning: #a34a08;
+  --color-warning-content: #ffffff;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "corporate-dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+
+  --color-base-100: #101a2c;
+  --color-base-200: #0a1120;
+  --color-base-300: #22304a;
+  --color-base-content: #e6ebf4;
+
+  --color-primary: #5b93fa;
+  --color-primary-content: #061127;
+  --color-secondary: #2dd4bf;
+  --color-secondary-content: #04211e;
+  --color-accent: #a78bfa;
+  --color-accent-content: #160d33;
+  --color-neutral: #243149;
+  --color-neutral-content: #e2e8f0;
+
+  --color-info: #38bdf8;
+  --color-info-content: #04121d;
+  --color-success: #4ade80;
+  --color-success-content: #052312;
+  --color-warning: #fbbf24;
+  --color-warning-content: #231703;
+  --color-error: #f87171;
+  --color-error-content: #2a0a0a;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------------------------------------------------------------
+   Base
+   --------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base-200 text-base-content antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-primary) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--color-primary) 65%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Small reusable building blocks
+   --------------------------------------------------------------- */
+@layer components {
+  .surface {
+    @apply rounded-box border border-base-300 bg-base-100 shadow-sm;
+  }
+
+  .surface-muted {
+    @apply rounded-box border border-base-300/80 bg-base-200/50;
+  }
+
+  .sidebar-label {
+    @apply px-3 pb-1.5 pt-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-base-content/65;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-field px-3 py-2 text-[13.5px] font-medium text-base-content/65 transition-colors duration-150 hover:bg-base-200 hover:text-base-content;
+  }
+
+  .sidebar-link.is-active {
+    @apply bg-primary/10 font-semibold text-primary hover:bg-primary/10 hover:text-primary;
+  }
+
+  .table-th {
+    @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-base-content/65;
+  }
+
+  .table-td {
+    @apply px-4 py-3 align-middle;
+  }
+
+  .fieldset {
+    @apply gap-1.5;
+  }
+
+  .fieldset-legend {
+    @apply text-[13px] font-medium text-base-content/70;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    @apply text-sm;
+  }
+
+  .cover-pattern {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  .stat-icon {
+    @apply grid size-10 shrink-0 place-items-center rounded-xl;
+  }
+
+  .avatar-initials {
+    @apply grid size-full place-items-center font-semibold;
+  }
+}
+
+/* Theme icon swap (sun in light mode, moon in dark mode) */
+[data-theme-icon="moon"] {
+  display: none;
+}
+[data-theme="corporate-dark"] [data-theme-icon="sun"] {
+  display: none;
+}
+[data-theme="corporate-dark"] [data-theme-icon="moon"] {
+  display: block;
+}
+
+/* Toast entrance */
+#toast-root .alert {
+  animation: toast-in 180ms ease-out;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  #toast-root .alert {
+    animation: none;
+  }
+}
+
+/* Slim scrollbars for the sidebar and horizontal tables */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--color-base-content) 20%, transparent) transparent;
+}
+
+/* Print-friendly fallback */
+@media print {
+  .drawer-side,
+  header {
+    display: none !important;
+  }
+}
